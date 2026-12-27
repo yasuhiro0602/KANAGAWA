@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+	<key>CLIENT_ID</key>
+	<string>76604166786-10qmo98ri4e1ua50gk4qp2dkst73pd2f.apps.googleusercontent.com</string>
+	<key>REVERSED_CLIENT_ID</key>
+	<string>com.googleusercontent.apps.76604166786-10qmo98ri4e1ua50gk4qp2dkst73pd2f</string>
+	<key>API_KEY</key>
+	<string>AIzaSyDB8OyPqUZFFaicGd32OvR2X_Cx7TLW6BI</string>
+	<key>GCM_SENDER_ID</key>
+	<string>76604166786</string>
+	<key>PLIST_VERSION</key>
+	<string>1</string>
+	<key>BUNDLE_ID</key>
+	<string>com.kanagawa.mikata</string>
+	<key>PROJECT_ID</key>
+	<string>kanagawa-no-mikata</string>
+	<key>STORAGE_BUCKET</key>
+	<string>kanagawa-no-mikata.firebasestorage.app</string>
+	<key>IS_ADS_ENABLED</key>
+	<false></false>
+	<key>IS_ANALYTICS_ENABLED</key>
+	<false></false>
+	<key>IS_APPINVITE_ENABLED</key>
+	<true></true>
+	<key>IS_GCM_ENABLED</key>
+	<true></true>
+	<key>IS_SIGNIN_ENABLED</key>
+	<true></true>
+	<key>GOOGLE_APP_ID</key>
+	<string>1:76604166786:ios:e8f8c7274315bcae365a9b</string>
+</dict>
+</plist>

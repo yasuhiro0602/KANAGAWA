@@ -1,0 +1,5 @@
+神奈川 MIKATA push用 1行fail-fastブロック（Downloadsに kanagawa-native-second-20261227.zip がある前提。
+push先: https://github.com/yasuhiro0602/KANAGAWA.git / ローカルに KANAGAWA フォルダを作って展開・commit・pushする。
+※ Firebase設定済み・本物plist入り。ただしGitHub Secrets（7件）未登録の間はCIビルドが署名で止まる。
+　 ワークフローは手動実行（workflow_dispatch）のみ。push後に Secrets登録 → Actionsから手動Run。）
+$ErrorActionPreference="Stop"; $zip="$env:USERPROFILE\Downloads\kanagawa-native-second-20261227.zip"; if(-not (Test-Path $zip)){ throw "zip not in Downloads" }; $dir="$env:USERPROFILE\KANAGAWA"; if(Test-Path $dir){ throw "KANAGAWA folder already exists" }; Expand-Archive $zip -DestinationPath $dir; Set-Location $dir; git init -b main; if($LASTEXITCODE -ne 0){ throw "git init failed" }; git remote add origin https://github.com/yasuhiro0602/KANAGAWA.git; if($LASTEXITCODE -ne 0){ throw "git remote failed" }; git add -A; if($LASTEXITCODE -ne 0){ throw "git add failed" }; git commit -m "Kanagawa MIKATA first build (web + native base, Firebase configured)"; if($LASTEXITCODE -ne 0){ throw "git commit failed" }; git push -u origin main; if($LASTEXITCODE -ne 0){ throw "git push failed" }; Write-Host "KANAGAWA PUSH 全部成功"

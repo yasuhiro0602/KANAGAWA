@@ -1,0 +1,47 @@
+{
+ "source_rows": 12466,
+ "source_unique_codes": 12466,
+ "detail_ja": 12214,
+ "detail_en_only": 249,
+ "missing_detail": [
+  {
+   "affiliation": "N20",
+   "code": "13XA050",
+   "name": "物理学実験Ａ （電気Ｂクラス）"
+  },
+  {
+   "affiliation": "N20",
+   "code": "13XA054",
+   "name": "物理学実験Ａ （応物）"
+  },
+  {
+   "affiliation": "N21",
+   "code": "18AP001",
+   "name": "学校体験実習"
+  }
+ ],
+ "light_slots": 13451,
+ "light_unique_codes": 12466,
+ "missing_codes_vs_source": [],
+ "rich_records": 13055,
+ "rich_files": 19,
+ "planmeta_keys": 13055,
+ "room_codes": 12462,
+ "credits_codes": 12313,
+ "grading_parsed_records": 529,
+ "plan_records": 12652,
+ "period_counts": {
+  "0": 4752,
+  "1": 1565,
+  "2": 2250,
+  "3": 2035,
+  "4": 1797,
+  "5": 852,
+  "6": 183,
+  "7": 17
+ },
+ "term_counts": {
+  "spring": 6695,
+  "autumn": 6756
+ }
+}

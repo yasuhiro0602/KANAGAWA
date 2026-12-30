@@ -11,7 +11,7 @@ WWW_DIR="$NATIVE_DIR/www"
 SRC="$APP_DIR"
 FILES=(
   index.html terms.html privacy.html firebase-config.js version.json
-  campus-map.jpg splash-v4.jpg favicon.ico courses-light.js
+  campus-map-yokohama.jpg campus-map-minatomirai.jpg campus-map-shonan.jpg splash-v4.jpg favicon.ico courses-light.js
   courses-rich-1.js
   courses-rich-2.js
   courses-rich-3.js

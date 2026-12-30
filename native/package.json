@@ -1,7 +1,7 @@
 {
   "name": "kanagawa-no-mikata-native",
   "version": "1.0.0",
-  "description": "神大生のミカタ — Capacitor native wrapper (store release)",
+  "description": "神奈川大生のミカタ — Capacitor native wrapper (store release)",
   "scripts": { "sync:www": "./sync-www.sh", "cap": "cap" },
   "keywords": [], "author": "", "license": "ISC",
   "dependencies": {

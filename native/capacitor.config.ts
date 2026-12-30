@@ -4,17 +4,19 @@ import type { CapacitorConfig } from '@capacitor/cli';
 // (2026-12-24) — NOT copied from another university's native dir.
 // Values aligned with the device-proven Sophia config by the native audit
 // (audit_native_vs_sophia.py); appId/appName/background are Kanagawa's own.
-// NOTE: appId 'com.kanagawa.mikata', appName and theme colour are
-// PROVISIONAL (undecided).
+// NOTE: appId 'com.kanagawa.mikata'. App name and theme colour were
+// DECIDED 2026-12-29 by Yasuhiro: name 「神奈川大生のミカタ」, official
+// Kanagawa University Proud Blue #1E4294 (splash deep #063291).
 const config: CapacitorConfig = {
   appId: 'com.kanagawa.mikata',
-  appName: '神大生のミカタ',
+  appName: '神奈川大生のミカタ',
   webDir: 'www',
-  // WebView background = splash deep colour (#450c16, the same colour the
-  // web critical-bg uses); without this the default background flashes
-  // between the launch illustration and first web paint.
-  // Theme colour (provisional, inherited from the web build): #9B1B30.
-  backgroundColor: '#450c16',
+  // WebView background = splash deep colour (#063291, sampled from the
+  // approved splash image; the same colour the web critical-bg uses);
+  // without this the default background flashes between the launch
+  // illustration and first web paint.
+  // Theme colour: Kanagawa University official Proud Blue #1E4294.
+  backgroundColor: '#063291',
   plugins: {
     // Splash hold: keep the native launch illustration up until the web
     // splash releases it (SplashScreen.hide in the web layer).
@@ -23,7 +25,7 @@ const config: CapacitorConfig = {
     // Sophia round47 form.
     SplashScreen: {
       launchAutoHide: false,
-      backgroundColor: '#450c16',
+      backgroundColor: '#063291',
       showSpinner: false,
     },
     // Native sign-in: the plugin only fetches the provider credential

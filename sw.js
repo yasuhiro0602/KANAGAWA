@@ -1,18 +1,20 @@
-/* 神大生のミカタ service worker（他大学 master 方式）
+/* 神奈川大生のミカタ service worker（他大学 master 方式）
    - navigation: network-first（オフライン時はキャッシュの index.html）
    - 同一originのGET: stale-while-revalidate（キャッシュ即返し＋裏で更新）
    - 他origin（Firebase等）は素通し
    - courses-light.js / courses-rich-*.js は起動高速化のためプリキャッシュ対象外。
      初回取得時にキャッシュされ、以降は stale-while-revalidate で使う。
    VERSION はビルド時に index.html の MD5 先頭10桁を刻印する。 */
-const VERSION = "6e3f936be6";
+const VERSION = "2a06a78b46";
 const CACHE_NAME = "kanagawa-" + VERSION;
 const PRECACHE = [
   "./",
   "./index.html",
   "./manifest.webmanifest",
   "./splash-v4.jpg",
-  "./campus-map.jpg",
+  "./campus-map-yokohama.jpg",
+  "./campus-map-minatomirai.jpg",
+  "./campus-map-shonan.jpg",
   "./icons/icon-180.png",
   "./icons/icon-192.png",
   "./icons/icon-512.png",

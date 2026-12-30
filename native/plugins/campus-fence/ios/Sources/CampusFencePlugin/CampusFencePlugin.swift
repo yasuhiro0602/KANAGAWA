@@ -557,9 +557,12 @@ public class CampusFencePlugin: CAPPlugin, CAPBridgedPlugin, CLLocationManagerDe
     private func monitorGeometry() -> (lat: Double, lon: Double, radius: Double) {
         let regions = persistedRegions()
         let center = regions.first(where: { ($0["id"] as? String) == monitorConditionId }) ?? regions.first
-        let lat = center.flatMap { Self.doubleValue($0["latitude"] ?? $0["lat"]) } ?? 35.6847
-        let lon = center.flatMap { Self.doubleValue($0["longitude"] ?? $0["lon"]) } ?? 139.7323
-        let radius = center.flatMap { Self.doubleValue($0["radiusM"] ?? $0["radius"]) } ?? 560
+        // Fallback only (used when no fence was ever persisted): Kanagawa
+        // Yokohama Campus centre, OSM relation 12346981 centroid, radius =
+        // polygon bbox half-diagonal rounded up (verified 2026-12-29).
+        let lat = center.flatMap { Self.doubleValue($0["latitude"] ?? $0["lat"]) } ?? 35.4840681
+        let lon = center.flatMap { Self.doubleValue($0["longitude"] ?? $0["lon"]) } ?? 139.6209494
+        let radius = center.flatMap { Self.doubleValue($0["radiusM"] ?? $0["radius"]) } ?? 300
         return (lat, lon, radius)
     }
 

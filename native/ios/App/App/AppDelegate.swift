@@ -33,6 +33,15 @@ class AppDelegate: UIResponder, UIApplicationDelegate {
         // Called when the application is about to terminate. Save data if appropriate. See also applicationDidEnterBackground:.
     }
 
+    // Required by @capacitor-firebase/authentication (see its README):
+    // forwards opened URLs (e.g. the Google sign-in redirect) to Capacitor.
+    // (Same as the device-proven Sophia AppDelegate. The push-notification
+    // delegate methods Sophia also carries are intentionally NOT ported:
+    // push notifications are fully abolished for Kanagawa by spec.)
+    func application(_ app: UIApplication, open url: URL, options: [UIApplication.OpenURLOptionsKey: Any] = [:]) -> Bool {
+        return ApplicationDelegateProxy.shared.application(app, open: url, options: options)
+    }
+
     func application(_ application: UIApplication,
                      configurationForConnecting connectingSceneSession: UISceneSession,
                      options: UIScene.ConnectionOptions) -> UISceneConfiguration {

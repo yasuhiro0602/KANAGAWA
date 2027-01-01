@@ -71,7 +71,9 @@
     <meta name="apple-mobile-web-app-title" content="神奈川大生のミカタ" />
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet" />
+    <link rel="preconnect" href="https://www.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet" media="print" onload="this.media='all'" />
+    <noscript><link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700;900&family=Noto+Serif+JP:wght@600;700&family=M+PLUS+Rounded+1c:wght@500;700&display=swap" rel="stylesheet" /></noscript>
     <script>(function(){try{var m=localStorage.getItem("mikata-appearance");if(m==="dark"||m==="light"){document.documentElement.setAttribute("data-appearance",m);}window.__appearanceMode=(m==="dark"||m==="light")?m:"system";}catch(e){window.__appearanceMode="system";}})();</script>
     <link rel="preload" as="image" href="splash-v4.jpg" fetchpriority="high" />
     <style id="critical-bg">/* 起動直後の単色画面防止：body 解析（head 約1MB の後）まで
@@ -20739,8 +20741,9 @@ html, body{ overflow-x:hidden !important; }
       import { getAuth, initializeAuth, browserLocalPersistence, GoogleAuthProvider, OAuthProvider, signInWithPopup, signInWithCredential, signOut, onAuthStateChanged, reauthenticateWithPopup, reauthenticateWithCredential } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
       import { initializeFirestore, doc, getDoc, setDoc, deleteDoc, deleteField, serverTimestamp, collection, query, where, orderBy, startAt, endAt, limit, getDocs, getCountFromServer, increment } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-      /* Firebase: 東京女子専用プロジェクト kanagawa-no-mikata
-         （master3で上智流用から差し替え。Analytics OFF のため measurementId なし） */
+      /* Firebase: 神奈川大学専用プロジェクト kanagawa-no-mikata
+         （2026-12-27 に a2023001softbank0602@gmail.com で作成済み。
+          Analytics OFF のため measurementId なし） */
       const firebaseConfig = {
         apiKey: "AIzaSyBSei1oc1L6u_uxahclQxNjDKAZeUfy_cc",
         authDomain: "kanagawa-no-mikata.firebaseapp.com",
@@ -20748,8 +20751,8 @@ html, body{ overflow-x:hidden !important; }
         storageBucket: "kanagawa-no-mikata.firebasestorage.app",
         messagingSenderId: "76604166786",
         appId: "1:76604166786:web:0ab15aa9b72ece5c365a9b"
-      }; /* 神奈川用Firebaseプロジェクトは未作成 (康裕が a2023001softbank0602@gmail.com で作成する工程が残っている)。
-            既存大学の設定は流用しない。作成後にこのブロックへ実値を入れること。 */
+      }; /* 上の値は実値（プロジェクト kanagawa-no-mikata、2026-12-27 作成済み）。
+            firebase-config.js の window.__FIREBASE_CONFIG__ と一致させること。 */
 
       const el = (id) => document.getElementById(id);
       const loginStatus = el("fb-login-status");
@@ -21004,6 +21007,22 @@ html, body{ overflow-x:hidden !important; }
         const displayName = (data && data.displayName) || user.displayName || "";
         const photoURL = (data && data.photoURL) || user.photoURL || "";
         window.__fbAccount = { uid: user.uid, username: username, displayName: displayName, email: user.email || "", photoURL: photoURL, grade: (data && data.grade) || 0, faculty: (data && data.faculty) || "", department: (data && data.department) || "", role: (data && data.role) || "", badge: (data && data.badge) || "", lang: (data && data.lang) || "", theme: (data && data.theme) || "", appearance: (data && data.appearance) || "", sem: (data && data.sem) || "", bio: (data && typeof data.bio === "string") ? data.bio : "", iconImg: (data && typeof data.iconImg === "string") ? data.iconImg : "", gradeAtSignup: (data && data.gradeAtSignup) || 0, gradeAtSignupSource: (data && data.gradeAtSignupSource) || "", ttDone: !!(data && data.ttDone), __userDocNew: !!(data && data.__wasNew) };
+        /* 管理者ブートストラップ（2026-12-31）：管理者判定は上智と同一の
+           users/{uid} の role:"admin"（admIsAdmin / ルールの isAdmin が参照）。
+           運営アカウント（a2023001softbank0602@gmail.com）は初回ログインで
+           自分の users ドキュメントが作られるだけでは role が付かないため、
+           ログイン中のメールアドレスが運営指定と一致し、まだ role が
+           admin でない場合に限り、自分のドキュメントへ role:"admin" を
+           merge 書き込みする（ルール上、本人は自分のドキュメントを更新可）。
+           これでコンソール作業なしに運営アカウントが管理者として効く。
+           書き込みに失敗してもログインは止めない（次回ログインで再試行）。 */
+        try {
+          const ADMIN_BOOTSTRAP_EMAILS = ["a2023001softbank0602@gmail.com"];
+          if (user && user.email && ADMIN_BOOTSTRAP_EMAILS.indexOf(String(user.email).toLowerCase()) >= 0 && window.__fbAccount.role !== "admin") {
+            window.__fbAccount.role = "admin";
+            setDoc(doc(db, "users", user.uid), { role: "admin" }, { merge: true }).catch(function(e){ console.warn("管理者ロールの付与に失敗しました", e); });
+          }
+        } catch (e) { /* 管理者付与の失敗でログインを止めない */ }
         if (prof) {
           if (displayName) prof.name = displayName;
           prof.userId = username;
